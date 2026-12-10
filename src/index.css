@@ -1,0 +1,12 @@
+@import "tailwindcss"; 
+
+@theme {
+  /* しっぽり明朝（本文や見出し用） */
+  --font-mincho: "Shippori Mincho", serif;
+  
+  /* レトロ和風（サブタイトルやカード用） */
+  --font-antique: "Zen Antique", serif;
+  
+  /* 筆文字風（ロゴや達成スタンプ用） */
+  --font-fude: "Yuji Syuku", serif;
+}
