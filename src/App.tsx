@@ -1,13 +1,12 @@
 import { Header } from "./components/Header";
-import { Body } from "./components/Body";
+import { Main } from "./components/Main";
 import { Footer } from "./components/Footer";
-
 function App() {
   return (
-    <div className="min-h-dvh bg-[#f8f7f2] flex justify-center font-mincho">
-      <div className="w-full max-w-md min-h-dvh bg-gray-50 flex flex-col shadow-lg">
+    <div className="flex justify-center">
+      <div className="max-w-md min-h-dvh flex flex-col gap-2.5 bg-washi">
         <Header />
-        <Body />
+        <Main />
         <Footer />
       </div>
     </div>

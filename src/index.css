@@ -2,11 +2,21 @@
 
 @theme {
   /* しっぽり明朝（本文や見出し用） */
-  --font-mincho: "Shippori Mincho", serif;
+  --font-title: "Yuji Syuku", serif;
   
   /* レトロ和風（サブタイトルやカード用） */
-  --font-antique: "Zen Antique", serif;
+  --font-antique: "Yuji Boku", serif;
   
   /* 筆文字風（ロゴや達成スタンプ用） */
-  --font-fude: "Yuji Syuku", serif;
+  --font-normal: "Shippori Antique", serif;
+
+  --color-washi:#F6F1E8;
+  --color-card:#E2D2B6;
+  --color-green1:#3B4D32;
+  --color-green2:#6B8B5A;
+  --color-green3:#7FA16E;
+  --color-red1:#AC2F29;
+  --color-red2:#CE3831;
+  --color-red3:#D8605A;
+  --color-red4:#F5D7D6;
 }

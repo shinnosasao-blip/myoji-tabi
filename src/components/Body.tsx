@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { type Spot } from "../data/spots";
+import { calcDistanceKm } from "./CalcDistanceKm";
+import { calcVisited } from "./CalcVisited";
 
 interface GsiFeature {
   geometry: {
@@ -41,35 +43,6 @@ export const Body = () => {
       ...prev,
       [spotId]: imageUrl,
     }));
-  };
-
-  const calcVisited = (results: Spot[], succeedId: (number | string)[]) => {
-    let count: number = 0;
-    for (const result of results) {
-      for (const id of succeedId) {
-        if (result.id === id) {
-          count++;
-        }
-      }
-    }
-    return count;
-  };
-
-  const calcDistanceKm = (
-    lat1: number,
-    lng1: number,
-    lat2: number,
-    lng2: number,
-  ): number => {
-    const R = 6371; // 地球の半径 (km)
-    const dLat = ((lat2 - lat1) * Math.PI) / 180;
-    const dLng = ((lng2 - lng1) * Math.PI) / 180;
-    const a =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos((lat1 * Math.PI) / 180) *
-        Math.cos((lat2 * Math.PI) / 180) *
-        Math.sin(dLng / 2) ** 2;
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   };
 
   const handleSearch = async (e: React.FormEvent) => {
@@ -144,7 +117,7 @@ export const Body = () => {
   };
   return (
     <>
-      <main className="flex-1 w-full px-6 py-8">
+      <main className="flex-1 px-6 py-8">
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
           <h2 className="text-lg font-bold text-gray-800 mb-2">
             あなたの名字を、旅しよう。
@@ -209,7 +182,7 @@ export const Body = () => {
                           {spot.prefecture}
                         </span>
                         {succeedId.includes(spot.id) ? (
-                          <span className="p-1 bg-amber-300 text-red-600 rounded-full shrink-0">
+                          <span className="p-1 bg-amber-300 text-red-600 rounded-full">
                             済
                           </span>
                         ) : (
@@ -219,9 +192,7 @@ export const Body = () => {
                       <span className="text-[11px] text-stone-400 font-antique">
                         関連:{spot.keyword}
                       </span>
-                      <h4 className="text-base font-bold text-gray-800">
-                        {spot.name}
-                      </h4>
+                      <h4 className="font-bold text-gray-800">{spot.name}</h4>
                       <p className="text-xs text-gray-600 leading-relaxed">
                         {spot.description}
                       </p>
